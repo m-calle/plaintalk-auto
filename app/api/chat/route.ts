@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 export const maxDuration = 30;
 
 export async function POST(req: Request) {
-  if (!allow(`chat:${clientKey(req)}`, 30, 10 * 60_000)) {
+  if (!allow(`chat:${clientKey(req)}`, 150, 10 * 60_000)) {
     return Response.json({ error: "Too many questions from this device. Try again in a few minutes." }, { status: 429 });
   }
   let body: { report?: Report; messages?: ChatTurn[] };

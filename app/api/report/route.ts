@@ -9,7 +9,7 @@ function bad(message: string, status = 400) {
 }
 
 export async function POST(req: Request) {
-  if (!allow(`report:${clientKey(req)}`, 10, 10 * 60_000)) {
+  if (!allow(`report:${clientKey(req)}`, 60, 10 * 60_000)) {
     return bad("Too many reports from this device. Wait a few minutes and try again.", 429);
   }
   let body: Record<string, unknown>;
