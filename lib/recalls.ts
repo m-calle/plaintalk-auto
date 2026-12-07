@@ -16,7 +16,7 @@ export async function fetchRecalls(
     model,
   )}&modelYear=${year}`;
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 4500);
+  const timer = setTimeout(() => ctrl.abort(), 9000);
   try {
     const res = await fetch(url, { signal: ctrl.signal, headers: { accept: "application/json" } });
     if (!res.ok) return { status: "unavailable", recalls: [] };
